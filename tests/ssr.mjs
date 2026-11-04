@@ -13,7 +13,7 @@ child.stdout.on('data',d=>logs+=d);child.stderr.on('data',d=>logs+=d)
 try{
  let available=false;for(let n=0;n<50;n++){try{await fetch('http://127.0.0.1:5191/lusion/');available=true;break}catch{await new Promise(r=>setTimeout(r,100))}}assert.ok(available,logs)
  const request=path=>fetch('http://127.0.0.1:5191/lusion/'+path)
- let r=await request('');assert.equal(r.status,200);let html=await r.text();assert.ok(html.includes('新的作品，即将相遇'));assert.ok(html.includes('<h1>'));assert.ok(html.includes('/lusion/_nuxt/'));console.log('PASS empty SSR and base path')
+ let r=await request('');assert.equal(r.status,200);let html=await r.text();assert.ok(html.includes('新的作品，即将相遇'));assert.ok(html.includes('<h1>'));assert.ok(html.includes('/lusion/_nuxt/'));assert.ok(html.includes('href="/lusion/favicon.svg"'));assert.ok(!html.includes('href="/favicon.svg"'));console.log('PASS empty SSR and base path')
  for(const path of ['projects/','contact/'])assert.equal((await request(path)).status,200)
  assert.equal((await request('projects/missing/')).status,404);console.log('PASS direct routes and missing project')
  content.projects=[{id:'test-work',slug:'test-work',title:'SSR 测试作品',description:'测试介绍',categories:['motion'],cover:'https://example.com/test.jpg',video:'',width:1280,height:720,seoTitle:'作品专属标题',seoDescription:'作品专属说明'}];content.categories=[{slug:'motion',name:'AI视频',nameEn:'AI'}];content.version++
