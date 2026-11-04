@@ -19,5 +19,11 @@ try{
  content.projects=[{id:'test-work',slug:'test-work',title:'SSR 测试作品',description:'测试介绍',categories:['motion'],cover:'https://example.com/test.jpg',video:'',width:1280,height:720,seoTitle:'作品专属标题',seoDescription:'作品专属说明'}];content.categories=[{slug:'motion',name:'AI视频',nameEn:'AI'}];content.version++
  r=await request('projects/test-work/');html=await r.text();assert.equal(r.status,200);assert.ok(html.includes('测试介绍'));assert.ok(html.includes('<title>作品专属标题</title>'));console.log('PASS nonempty project detail and SEO')
  r=await request('projects/');html=await r.text();assert.ok(html.includes('SSR 测试作品'));assert.ok(html.includes('AI视频'));console.log('PASS published version refresh, categories, list SSR')
+ content.siteKey='child-preview';content.templateKey='lusion';
+ r=await request('sites/child-preview/');html=await r.text();assert.equal(r.status,200);assert.ok(html.includes('pc-dark'));assert.ok(html.includes('SSR 测试作品'));
+ content.settings.design={version:1,enabled:true,pages:[{id:'home',slug:'',title:'首页',blocks:[{id:'hero',type:'hero',title:'独立子站点',body:'已发布的设计',src:'',link:'',button:'',background:'#151719',color:'#ffffff',align:'left',width:100,padding:60,columns:2}]},{id:'about',slug:'about',title:'关于',blocks:[]}]};
+ r=await request('sites/child-preview/');html=await r.text();assert.equal(r.status,200);assert.ok(html.includes('独立子站点'));assert.ok(html.includes('href="/lusion/sites/child-preview/about/"'));assert.ok(!html.includes('新的作品，即将相遇'));
+ assert.equal((await request('sites/child-preview/about/')).status,200);assert.equal((await request('sites/child-preview/missing/')).status,404);
+ content.siteKey='lusion-portfolio';delete content.settings.design;console.log('PASS dynamic tenant SSR, published design, page navigation and 404');
  mode='wrong-site';assert.equal((await request('')).status,503);mode='unavailable';assert.equal((await request('')).status,503);console.log('PASS reject wrong tenant and upstream failure without static fallback')
 }finally{child.kill('SIGTERM');api.close();await new Promise(r=>child.once('exit',r))}
