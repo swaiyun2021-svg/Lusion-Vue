@@ -1,0 +1,28 @@
+{
+  "name": "lusion-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev --host 127.0.0.1 --port 5186",
+    "build": "nuxt build",
+    "start": "node .output/server/index.mjs",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "test": "node --test tests/*.test.mjs",
+    "test:ssr": "node tests/ssr.mjs"
+  },
+  "dependencies": {
+    "nuxt": "4.6.3",
+    "vue": "3.5.44",
+    "vue-router": "^5.4.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.1.0",
+    "@types/three": "^0.180.0"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  }
+}

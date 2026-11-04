@@ -1,0 +1,4 @@
+<script setup lang="ts">
+const s=useSettings()
+</script>
+<template><footer class="footer"><div class="footer-top"><span class="mono">{{s.hero.subtitle}}</span><NuxtLink v-if="safeLink(s.footer.ctaUrl)" class="footer-cta" :to="safeLink(s.footer.ctaUrl)">{{s.footer.ctaLabel}} <span aria-hidden="true">↗</span></NuxtLink></div><div class="footer-bottom"><span>{{s.footer.copyright}}</span><div><a v-for="link in s.socials.filter(l=>l.enabled && safeLink(l.url))" :key="link.label" :href="safeLink(link.url)" target="_blank" rel="noopener noreferrer">{{link.label}} ↗</a></div><NuxtLink to="/">{{s.brandTitle}} ↑</NuxtLink></div></footer></template>

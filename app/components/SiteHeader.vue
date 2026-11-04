@@ -1,0 +1,5 @@
+<script setup lang="ts">
+const s=useSettings(); const route=useRoute(); const open=ref(false)
+watch(()=>route.fullPath,()=>open.value=false)
+</script>
+<template><header class="header"><NuxtLink class="brand" to="/">{{s.brandTitle}}</NuxtLink><p class="header-note">{{s.hero.eyebrow}}</p><div class="header-actions"><NuxtLink class="pill dark contact-link" to="/contact/">{{s.contact.button}} <span aria-hidden="true">↗</span></NuxtLink><button class="pill" :aria-expanded="open" aria-controls="menu" @click="open=!open" @keydown.esc="open=false">{{open?'关闭':'菜单'}} <span aria-hidden="true">{{open?'×':'••'}}</span></button></div><nav v-if="open" id="menu" class="menu" aria-label="主导航" @keydown.esc="open=false"><NuxtLink v-for="n in s.navigation.filter(n=>n.enabled)" :key="n.path" :to="n.path"><span>{{n.zh || n.en}}</span><span class="mono">{{n.en}} ↗</span></NuxtLink></nav></header></template>

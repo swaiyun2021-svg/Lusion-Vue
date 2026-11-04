@@ -1,0 +1,87 @@
+{
+  "world": [],
+  "siteKey": "lusion-portfolio",
+  "projects": [],
+  "settings": {
+    "seo": {
+      "image": "",
+      "pages": {},
+      "title": "Lusion Portfolio · 视觉与创意",
+      "description": "用影像记录灵感，用设计表达想象。"
+    },
+    "hero": {
+      "cta": {
+        "en": "Explore work",
+        "zh": "探索作品"
+      },
+      "line1": "让灵感发生。",
+      "line2": "让想象被看见。",
+      "ctaUrl": "/projects/",
+      "eyebrow": "以视觉讲述故事，\n让想象成为可以感受的体验。",
+      "subtitle": "视觉 / 创意 / 探索"
+    },
+    "intro": {
+      "copy": "用影像记录灵感，用设计表达想象。\n这是一个关于视觉、创作与探索的空间。",
+      "enter": {
+        "en": "Enter",
+        "zh": "进入"
+      },
+      "title": "Lusion Portfolio",
+      "silent": {
+        "en": "Enter without audio",
+        "zh": "静音进入"
+      }
+    },
+    "world": {
+      "hint": "",
+      "title": "",
+      "byLabel": "",
+      "moreLabel": ""
+    },
+    "footer": {
+      "ctaUrl": "/contact/",
+      "ctaLabel": "一起创造点什么。",
+      "copyright": "© 2026 Lusion Portfolio",
+      "worldEnabled": false
+    },
+    "contact": {
+      "email": "admin@portfolio.local",
+      "phone": "",
+      "button": "联系",
+      "heading": "聊聊新的可能。",
+      "addresses": "",
+      "description": "从一个想法开始，探索下一次创作。"
+    },
+    "favicon": "",
+    "socials": [],
+    "projects": {
+      "title": "精选作品",
+      "allLabel": "全部",
+      "subtitle": "SELECTED WORK",
+      "filterLabel": "作品分类"
+    },
+    "brandTitle": "Lusion Portfolio",
+    "navigation": [
+      {
+        "en": "Index",
+        "zh": "首页",
+        "path": "/",
+        "enabled": true
+      },
+      {
+        "en": "Projects",
+        "zh": "作品",
+        "path": "/projects/",
+        "enabled": true
+      },
+      {
+        "en": "Contact",
+        "zh": "联系",
+        "path": "/contact/",
+        "enabled": true
+      }
+    ]
+  },
+  "categories": [],
+  "version": 1
+}
