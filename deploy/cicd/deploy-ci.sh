@@ -15,8 +15,9 @@ deploy_port=$(printf '%s' "${DEPLOY_PORT:-22}" | tr -cd '0-9')
 [ -n "$deploy_port" ] || deploy_port=22
 ci_tmp=$(mktemp -d)
 trap 'rm -rf -- "$ci_tmp"' EXIT
-printf '%s\n' "$DEPLOY_SSH_KEY" > "$ci_tmp/key"
-printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$ci_tmp/known_hosts"
+printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > "$ci_tmp/key"
+printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' | grep -F "$deploy_host " > "$ci_tmp/known_hosts" || true
+[ -s "$ci_tmp/known_hosts" ] || { echo 'Invalid DEPLOY_KNOWN_HOSTS' >&2; exit 1; }
 python3 - "$ci_tmp/request.json" <<'REQUEST'
 import json,os,sys
 request={'operation':os.environ['DEPLOY_OPERATION']}
