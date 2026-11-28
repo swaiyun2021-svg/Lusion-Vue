@@ -7,3 +7,13 @@ node_modules/
 .qa/
 *.log
 .DS_Store
+deploy/lusion-ci-key
+deploy/lusion-ci-key.pub
+deploy/lusion-vue-ed25519
+deploy/lusion-vue-ed25519.pub
+deploy/deploy_via_paramiko.py
+deploy/lusion-output-*.tar.gz
+deploy/known_hosts
+deploy/上线操作清单-宇航员版本.md
+deploy/cicd/server/__pycache__/
+*.pem

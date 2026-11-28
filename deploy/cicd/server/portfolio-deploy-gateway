@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+case "${1:-}:${SSH_ORIGINAL_COMMAND:-}" in
+  frontend:release|platform:release|lusion:release) exec sudo -n /usr/local/sbin/portfolio-release "$1" ;;
+  *) echo 'Only the fixed release endpoint is allowed.' >&2; exit 1 ;;
+esac

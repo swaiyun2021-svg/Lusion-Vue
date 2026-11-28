@@ -1,0 +1,128 @@
+name: portfolio
+
+x-log: &log
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    mem_limit: 512m
+    shm_size: 128m
+    environment:
+      POSTGRES_DB: portfolio
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configure .env first}
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "work_mem=4MB", "-c", "maintenance_work_mem=64MB", "-c", "max_connections=30"]
+    volumes:
+      - ./data/postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio -d portfolio"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging: *log
+
+  platform:
+    image: ${PLATFORM_IMAGE:?Configure PLATFORM_IMAGE}
+    restart: unless-stopped
+    mem_limit: 384m
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+    environment:
+      NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=256
+      HOST: 0.0.0.0
+      PORT: "5199"
+      DATABASE_URL: postgresql://portfolio:${POSTGRES_PASSWORD}@db:5432/portfolio
+      PUBLIC_API_URL: https://${CMS_DOMAIN:?Configure CMS_DOMAIN}
+      ALLOWED_ORIGINS: https://${CMS_DOMAIN},https://${FRONT_DOMAIN:?Configure FRONT_DOMAIN}
+      COOKIE_SECURE: "true"
+      TRUST_PROXY: "true"
+      STORAGE_DIR: /app/data/uploads
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Configure ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Configure ADMIN_PASSWORD}
+    ports:
+      - "127.0.0.1:5199:5199"
+    volumes:
+      - ./data/uploads:/app/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5199/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    command: ["node", "server/index.js"]
+    logging: *log
+
+  frontend:
+    image: ${FRONTEND_IMAGE:?Configure FRONTEND_IMAGE}
+    restart: unless-stopped
+    mem_limit: 384m
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+    environment:
+      NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=256
+      NITRO_HOST: 0.0.0.0
+      NITRO_PORT: "3000"
+      NUXT_PUBLIC_SITE_KEY: ${SITE_KEY:-unseen-portfolio}
+      NUXT_PUBLIC_CONTENT_MODE: api
+      NUXT_API_INTERNAL_BASE_URL: http://platform:5199
+      NUXT_PUBLIC_API_BASE_URL: https://${CMS_DOMAIN}
+      NUXT_PUBLIC_SITE_URL: https://${FRONT_DOMAIN}
+    ports:
+      - "127.0.0.1:5188:3000"
+    depends_on:
+      platform:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    logging: *log
+
+  lusion:
+    image: ${LUSION_IMAGE:?Configure LUSION_IMAGE}
+    restart: unless-stopped
+    mem_limit: 384m
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+    environment:
+      NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=256
+      NITRO_HOST: 0.0.0.0
+      NITRO_PORT: "3000"
+      NUXT_APP_BASE_URL: /lusion/
+    ports:
+      - "127.0.0.1:5186:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/lusion/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    logging: *log
